@@ -527,6 +527,21 @@ html[data-tema="sobrio"] .final{background:radial-gradient(800px 420px at 50% 0%
 html[data-tema="sobrio"] .modal-card{background:linear-gradient(165deg,#181818,#090909)}
 html[data-tema="sobrio"] .rescue-pill{background:#121212}
 
+/* ---------- la cuenta ---------- */
+.mathgrid{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);max-width:940px;margin:0 auto}
+@media(min-width:900px){.mathgrid{grid-template-columns:repeat(4,1fr)}}
+.mcard{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:22px 18px;text-align:center}
+.mcard b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,8vw,2.8rem);line-height:1;color:var(--ink)}
+.mcard>span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:6px 0 10px}
+.mcard p{font-size:.88rem;color:var(--dim);line-height:1.5}
+.mcard.hot{border-color:var(--red)}
+.mcard.hot b{color:#ff4a4e}
+.verdict{max-width:680px;margin:34px auto 0;text-align:center}
+.verdict p{font-size:1.12rem;line-height:1.6}
+.verdict p b{color:var(--ink)}
+.verdict .dim{color:var(--dim);font-size:.95rem;margin-top:10px}
+html[data-tema="sobrio"] .mcard b{font-family:var(--serif);font-weight:700}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .js .rv{opacity:1;transform:none}
@@ -593,12 +608,12 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
       <div class="buybox">
         <div class="price-line">
           <span class="price"><s class="was">$<span data-cfg="precioAntes">15</span></s>$<span data-cfg="precio">10</span><small>USD</small></span>
-          <span class="price-note"><b>Pago único</b><br>Libro + <span data-cfg="numBonos">3</span> bonos</span>
+          <span class="price-note"><b><span data-cfg="numLibros">4</span> libros · pago único</b><br>$<span data-cfg="porLibro">2,50</span> por libro</span>
         </div>
         <div class="dl-note" data-nodeadline><span class="tag-oferta">Oferta</span>Antes $<span data-cfg="precioAntes">15</span> · hoy $<span data-cfg="precio">10</span> · ahorras $<span data-cfg="ahorroOferta">5</span></div>
-        <div class="dl-note" data-deadline hidden>⏳ Precio de lanzamiento. Sube a $<span data-cfg="precioRegular">27</span> el <span data-cfg="fechaTexto">—</span>.</div>
+        <div class="dl-note" data-deadline hidden>⏳ Oferta hasta el <span data-cfg="fechaTexto">—</span>. Después: <b>$<span data-cfg="precioRegular">73</span></b>, lo que vale cada libro por separado.</div>
         <span class="usd-ref" data-approx="precio">Precio en dólares (USD)</span>
-        <a class="cta buy" id="heroCta" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Sí, quiero todo por $<span data-cfg="precio">10</span> <span class="arrow">→</span></a>
+        <a class="cta buy" id="heroCta" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Sí, quiero los <span data-cfg="numLibros">4</span> libros por $<span data-cfg="precio">10</span> <span class="arrow">→</span></a>
         <ul class="micro"><li>🔒 Pago seguro por Hotmart</li><li>⚡ Acceso en 2 minutos</li><li>↩ Garantía <span data-cfg="garantiaDias">7</span> días</li></ul>
         <div class="paylogos" aria-label="Métodos de pago aceptados">
           <span class="pl" title="Visa"><svg viewBox="0 0 64 40" aria-label="Visa"><text x="32" y="27" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#1A1F71" letter-spacing="-.5">VISA</text></svg></span>
@@ -912,10 +927,10 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
           <div class="was" style="display:block;margin:6px 0 0">Antes $<span data-cfg="precioAntes">15</span></div>
           <div class="big"><sup>$</sup><span data-cfg="precio">10</span><em>USD</em></div>
           <span class="usd-ref" data-approx="precio">Precio en dólares (USD)</span>
-          <div class="dl-note" data-deadline hidden>⏳ Sube a $<span data-cfg="precioRegular">27</span> el <span data-cfg="fechaTexto">—</span></div>
+          <div class="dl-note" data-deadline hidden>⏳ Desde el día siguiente al <span data-cfg="fechaTexto">—</span> cuesta $<span data-cfg="precioRegular">73</span></div>
         </div>
-        <a class="cta buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Desbloquear el conocimiento <span class="arrow">→</span></a>
-        <p class="reframe">Pago único. Cuesta <b>menos que un almuerzo fuera de casa</b> — y lo vas a releer durante años.</p>
+        <a class="cta buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Me llevo los <span data-cfg="numLibros">4</span> libros por $<span data-cfg="precio">10</span> <span class="arrow">→</span></a>
+        <p class="reframe">Pagas <b>el <span data-cfg="pctAhorro">86</span>% menos</b> de lo que vale. Menos que un almuerzo, menos que un domicilio — por <span data-cfg="numLibros">4</span> libros que vas a releer durante años.</p>
         <div class="paylogos" aria-label="Métodos de pago aceptados">
           <span class="pl" title="Visa"><svg viewBox="0 0 64 40" aria-label="Visa"><text x="32" y="27" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-style="italic" font-size="19" fill="#1A1F71" letter-spacing="-.5">VISA</text></svg></span>
           <span class="pl" title="Mastercard"><svg viewBox="0 0 64 40" aria-label="Mastercard"><circle cx="25" cy="20" r="12" fill="#EB001B"/><circle cx="39" cy="20" r="12" fill="#F79E1B"/><path d="M32 10.3a12 12 0 0 1 0 19.4 12 12 0 0 1 0-19.4Z" fill="#FF5F00"/></svg></span>
@@ -931,6 +946,28 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
 <div class="hr"></div>
 
 <!-- ============ COMPARATIVA ============ -->
+<!-- ============ ES MÁS CARO NO COMPRARLO ============ -->
+<section class="s" id="cuenta">
+  <div class="wrap">
+    <span class="kicker rv">Hagamos números</span>
+    <h2 class="rv">Pensarlo más es <span class="r">más caro que comprarlo</span></h2>
+    <p class="lead rv">No hace falta que te convenzamos. Hazte la cuenta tú.</p>
+    <div class="mathgrid">
+      <div class="mcard rv"><b>$<span data-cfg="porLibro">2,50</span></b><span>por libro</span><p><span data-cfg="numLibros">4</span> libros por $<span data-cfg="precio">10</span>. Cualquiera de ellos, solo, vale más que el paquete entero.</p></div>
+      <div class="mcard rv"><b>$<span data-cfg="porDia">0,03</span></b><span>al día</span><p>Lo pagas una sola vez y es tuyo para siempre. Repartido en un solo año, son centavos al día.</p></div>
+      <div class="mcard rv"><b>$<span data-cfg="ahorroTotal">63</span></b><span>que te ahorras</span><p data-deadline hidden>Hasta el <span data-cfg="fechaTexto">—</span> pagas $<span data-cfg="precio">10</span>. Después, el paquete cuesta $<span data-cfg="precioRegular">73</span>: lo que vale cada libro por separado.</p><p data-nodeadline>Es la diferencia entre lo que vale cada libro por separado ($<span data-cfg="valorTotal">73</span>) y lo que pagas hoy.</p></div>
+      <div class="mcard hot rv"><b>$0</b><span>de riesgo</span><p>Tienes <span data-cfg="garantiaDias">7</span> días para leerlo. Si no te sirve, Hotmart te devuelve el 100%. Sin preguntas.</p></div>
+    </div>
+    <div class="verdict rv">
+      <p>Si lo compras y no te gusta, <b>pierdes $0</b>.<br>Si no lo compras y era para ti, pierdes <b>todo lo que vas a seguir sin entender</b>.</p>
+      <p class="dim">La única forma de perder aquí es cerrar esta página.</p>
+      <a class="cta cta-inline buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">No lo pienso más: lo quiero por $<span data-cfg="precio">10</span> <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
 <section class="s">
   <div class="wrap">
     <span class="kicker rv">Haz la cuenta</span>
@@ -984,6 +1021,7 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
         <span class="kicker" style="text-align:inherit">Riesgo cero</span>
         <h2>Garantía sin preguntas de <span class="r"><span data-cfg="garantiaDias">7</span> días</span></h2>
         <p>Léelo completo. Si dentro de los primeros <b><span data-cfg="garantiaDias">7</span> días</b> sientes que el contenido no es para ti, pides el reembolso en Hotmart y te devuelven <b>el 100% de tu dinero</b>. Sin preguntas, sin complicaciones.</p>
+        <p>Hazlo así: cómpralo, léelo de principio a fin y decide después. <b>O te encanta, o recuperas tu dinero.</b> No existe una tercera opción.</p>
         <p>El riesgo es completamente nuestro. Lo único que puedes perder es la oportunidad de ver los textos antiguos con otros ojos.</p>
       </div>
     </div>
@@ -1031,7 +1069,7 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
       <details class="rv"><summary>¿Se cobra en dólares? ¿Cuánto es en mi moneda?</summary><p>El precio es de <b>$<span data-cfg="precio">10</span> USD</b>. Tu banco o PayPal lo convierte a tu moneda; en esta página te mostramos un valor aproximado y Hotmart te enseña el total antes de pagar.</p></details>
       <details class="rv"><summary>¿Es una suscripción?</summary><p>No. Es un <b>pago único</b>. No hay cobros recurrentes.</p></details>
       <details class="rv"><summary>¿Puedo leerlo desde el celular?</summary><p>Sí, puedes acceder desde celular, tablet o computador, las veces que quieras.</p></details>
-      <details class="rv"><summary>¿Por qué cuesta tan poco?</summary><p>Porque es el precio de lanzamiento de la primera edición. Al ser 100% digital no hay costos de impresión ni envío, y preferimos que miles de personas accedan al conocimiento a ponerle un precio que lo vuelva inalcanzable.</p></details>
+      <details class="rv"><summary>¿Por qué cuesta tan poco?</summary><p>Porque es una oferta temporal. El precio normal del paquete es lo que vale cada libro por separado ($<span data-cfg="valorTotal">73</span>)<span data-deadline hidden>, y vuelve a ese precio después del <span data-cfg="fechaTexto">—</span></span>. Al ser 100% digital no hay costos de impresión ni envío, y preferimos que miles de personas accedan al conocimiento a ponerle un precio que lo vuelva inalcanzable.</p></details>
       <details class="rv"><summary>¿Y si lo compro y no me gusta?</summary><p>Pides la devolución dentro de los <span data-cfg="garantiaDias">7</span> días directamente en Hotmart y recibes el 100% de tu dinero de vuelta. Sin preguntas, sin trámites eternos. El riesgo completo lo asumimos nosotros.</p></details>
       <details class="rv"><summary>¿Los bonos de verdad vienen incluidos?</summary><p>Sí. Al completar tu compra recibes acceso inmediato al libro principal y a los bonos: <span data-bono="guia">la Guía para la Creación de la Realidad, </span>El Dominio de las Emociones y El Libro de los Decretos. Todo en el mismo acceso.</p></details>
     </div>
@@ -1046,11 +1084,11 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
     <div class="two mt">
       <div class="path rv">
         <h3>Camino 1: cerrar esta página</h3>
-        <p>Mañana vuelves a leer los mismos versículos, a ver los mismos símbolos y a consumir información suelta… sin saber qué significan de verdad.</p>
+        <p>Te quedas con tus $<span data-cfg="precio">10</span>… y con las mismas preguntas. Mañana vuelves a leer los mismos versículos, a ver los mismos símbolos y a juntar información suelta sin saber qué significa de verdad.<span data-deadline hidden> Y si cambias de opinión después del <span data-cfg="fechaTexto">—</span>, el mismo paquete te cuesta $<span data-cfg="precioRegular">73</span>.</span></p>
       </div>
       <div class="path hot rv">
         <h3 class="r">Camino 2: descifrarlo hoy</h3>
-        <p>Por $<span data-cfg="precio">10</span>, pago único, tienes esta noche el mapa completo: el libro ilustrado + <span data-cfg="numBonos">3</span> libros de regalo. Y si no es lo que esperabas, te devuelven tu dinero.</p>
+        <p>Por $<span data-cfg="precio">10</span>, pago único, esta noche tienes el mapa completo: <span data-cfg="numLibros">4</span> libros, $<span data-cfg="porLibro">2,50</span> cada uno. Y si no es lo que esperabas, te devuelven tu dinero. <b>Ganas o quedas igual. No hay forma de perder.</b></p>
       </div>
     </div>
 
@@ -1062,9 +1100,9 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
           <div><b data-cd="m">00</b><small>Min</small></div>
           <div><b data-cd="s">00</b><small>Seg</small></div>
         </div>
-        <p class="cd-label">para que el precio suba a $<span data-cfg="precioRegular">27</span></p>
+        <p class="cd-label">para que el paquete pase de $<span data-cfg="precio">10</span> a $<span data-cfg="precioRegular">73</span></p>
       </div>
-      <a class="cta buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Elijo el camino 2 — $<span data-cfg="precio">10</span> <span class="arrow">→</span></a>
+      <a class="cta buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Elijo el camino 2: los <span data-cfg="numLibros">4</span> libros por $<span data-cfg="precio">10</span> <span class="arrow">→</span></a>
       <span class="usd-ref" data-approx="precio">Precio en dólares (USD)</span>
       <ul class="micro"><li>🔒 Pago seguro por Hotmart</li><li>⚡ Acceso inmediato</li><li>↩ Garantía <span data-cfg="garantiaDias">7</span> días</li></ul>
       <div class="paylogos" aria-label="Métodos de pago aceptados">
@@ -1076,7 +1114,7 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
         <p class="paynote">Tarjeta de crédito, débito o PayPal · procesado por Hotmart</p>
     </div>
 
-    <p class="ps rv"><b>P.D.</b> Si llegaste hasta aquí, algo dentro de ti ya sabe que esto es para ti. Lo peor que puede pasar es que pidas tu reembolso. Lo mejor, que nunca vuelvas a leer igual un texto antiguo.</p>
+    <p class="ps rv"><b>P.D.</b> Si llegaste hasta aquí, algo dentro de ti ya sabe que esto es para ti. Pregúntate qué es peor: arriesgar $<span data-cfg="precio">10</span> con devolución garantizada, o pasar otro año leyendo sin entender. Lo peor que puede pasar es que pidas tu reembolso. Lo mejor, que nunca vuelvas a leer igual un texto antiguo.</p>
   </div>
 </section>
 
@@ -1091,7 +1129,7 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
 <div class="sticky" id="sticky">
   <img src="assets/v2-libro.webp" width="700" height="603" alt="" loading="lazy">
   <div class="si"><b><s class="was" style="font-size:.9rem;margin-right:6px">$<span data-cfg="precioAntes">15</span></s>$<span data-cfg="precio">10</span><small>USD</small></b><span data-deadline hidden>Sube en <span data-cd="corto">--</span></span><span data-nodeadline>Pago único · Libro + <span data-cfg="numBonos">3</span> bonos</span></div>
-  <a class="cta buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Obtener acceso <span class="arrow">→</span></a>
+  <a class="cta buy" href="https://pay.hotmart.com/D107564400W?checkoutMode=10">Lo quiero <span class="arrow">→</span></a>
 </div>
 
 <!-- ============ OFERTA DE SALIDA (el precio especial solo existe en esta ventana y de verdad caduca) ============ -->
@@ -1127,11 +1165,11 @@ html[data-tema="sobrio"] .rescue-pill{background:#121212}
 var CFG = {
   precio: 10,            // precio actual en USD (debe coincidir con Hotmart)
   precioAntes: 15,       // precio anterior que se muestra tachado (oferta de $15 a $10)
-  precioRegular: 27,     // precio al que REALMENTE subirá cuando termine el lanzamiento
+  precioRegular: 'valorTotal', // al terminar la oferta sube a lo que vale cada libro por separado (suma de la lista = $73). DEBES cambiarlo en Hotmart ese día.
   precioRescate: 10,     // sin oferta de salida (desactivada); igual al precio para que no haya descuento
   // Fecha y hora REAL en que subes el precio (hora Colombia). Si no vas a subirlo, pon null:
   // el contador y los avisos de "sube a $27" desaparecen solos. Nunca se reinicia.
-  finLanzamiento: '2026-09-30T23:59:59-05:00',
+  finLanzamiento: '2026-12-31T23:59:59-05:00',
   rescateMinutos: 10,    // duración real de la oferta de salida para cada visitante
   garantiaDias: 7,
   lectores: '42.300',    // pon aquí el número real de compradores (Hotmart > Ventas)
@@ -1158,6 +1196,13 @@ var CFG = {
   CFG.ahorroRescate = CFG.precio - CFG.precioRescate;
   CFG.ahorroOferta = CFG.precioAntes - CFG.precio;
   CFG.valorTotal = $$('.stack .row[data-val]').reduce(function(t,r){ return t + (parseFloat(r.dataset.val)||0); },0);
+  if(CFG.precioRegular === 'valorTotal') CFG.precioRegular = CFG.valorTotal;
+  var dinero = function(n){ return (Math.round(n*100)/100).toLocaleString('es-CO',{minimumFractionDigits:n%1?2:0, maximumFractionDigits:2}); };
+  CFG.numLibros = CFG.numBonos + 1;
+  CFG.porLibro = dinero(CFG.precio / CFG.numLibros);
+  CFG.porDia = dinero(CFG.precio / 365);
+  CFG.ahorroTotal = CFG.valorTotal - CFG.precio;
+  CFG.pctAhorro = Math.round((1 - CFG.precio / CFG.valorTotal) * 100);
   var end = CFG.finLanzamiento ? new Date(CFG.finLanzamiento).getTime() : 0;
   if(end){
     try{
